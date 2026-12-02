@@ -1,0 +1,37 @@
+package com.terrabovino.backend.model;
+
+import jakarta.persistence.*;
+import lombok.*;
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.LocalDateTime;
+
+@Entity
+@Table(name = "analisis_laboratorio")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class AnalisisLaboratorio {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id")
+    private Long id;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "bovino_id", nullable = false)
+    private Bovino bovino;
+    @Column(name = "tipo_analisis", nullable = false, length = 100)
+    private String tipoAnalisis;
+    @Column(name = "fecha_muestreo", nullable = false)
+    private LocalDate fechaMuestreo;
+    @Column(name = "laboratorio_nombre", nullable = false, length = 100)
+    private String laboratorioNombre;
+    @Column(name = "resultado_diagnostico", nullable = false, columnDefinition = "TEXT")
+    private String resultadoDiagnostico;
+    @Column(name = "archivo_resultado_url", length = 255)
+    private String archivoResultadoUrl;
+    @Column(name = "created_at", updatable = false)
+    private LocalDateTime createdAt;
+}
